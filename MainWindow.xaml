@@ -1,0 +1,57 @@
+<Window x:Class="HtmlParserApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HTML Page Parser" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- URL Input Section -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Label Content="URL:" VerticalAlignment="Center" Width="40"/>
+            <TextBox x:Name="UrlTextBox" 
+                     Text="https://example.com" 
+                     Margin="5,0"
+                     VerticalAlignment="Center"
+                     Height="25"
+                     Grid.Column="1"/>
+            <Button x:Name="LoadButton" 
+                    Content="Load HTML" 
+                    Click="LoadButton_Click"
+                    Margin="5,0"
+                    Padding="10,5"
+                    VerticalAlignment="Center"/>
+        </StackPanel>
+        
+        <!-- Status Bar -->
+        <TextBlock x:Name="StatusTextBlock" 
+                   Grid.Row="1" 
+                   Margin="0,0,0,10"
+                   Foreground="Gray"/>
+        
+        <!-- HTML Content Display -->
+        <GroupBox Grid.Row="2" Header="HTML Content" Margin="0,0,0,10">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                <TextBox x:Name="HtmlTextBox" 
+                         IsReadOnly="True"
+                         TextWrapping="Wrap"
+                         AcceptsReturn="True"
+                         VerticalScrollBarVisibility="Auto"
+                         FontFamily="Consolas"
+                         FontSize="11"/>
+            </ScrollViewer>
+        </GroupBox>
+        
+        <!-- Hyperlinks List -->
+        <GroupBox Grid.Row="3" Header="Found Hyperlinks">
+            <ListBox x:Name="LinksListBox" 
+                     SelectionChanged="LinksListBox_SelectionChanged"/>
+        </GroupBox>
+    </Grid>
+</Window>
+
